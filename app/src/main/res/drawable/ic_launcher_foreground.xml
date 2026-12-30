@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three connected points and a check mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M54,36 L38,60 M54,36 L70,60 M38,60 L48,60"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path android:fillColor="#FFFFFF" android:pathData="M54,28 a8,8 0 1,0 0.01,0 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M36,54 a7,7 0 1,0 0.01,0 z" />
+    <path
+        android:pathData="M54,68 L63,77 L79,59"
+        android:strokeWidth="7"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
