@@ -1,0 +1,145 @@
+{
+  "format": "network-acceptance-report/1",
+  "application": "Network Acceptance 0.1.0",
+  "session": {
+    "name": "New office, network",
+    "site": "Example Ltd, Tampere",
+    "tester": "Mary Tester",
+    "authorization": "Order 1234, Example Ltd"
+  },
+  "startedAt": "2026-12-30T10:00:00+02:00",
+  "finishedAt": "2026-12-30T10:00:07+02:00",
+  "network": {
+    "transport": "WIFI",
+    "vpn": false,
+    "addresses": [
+      "192.0.2.57/24"
+    ],
+    "gateways": [
+      "192.0.2.1"
+    ],
+    "dnsServers": [
+      "192.0.2.1"
+    ],
+    "privateDns": false,
+    "proxy": false,
+    "wifiFrequencyMhz": 5180,
+    "wifiSignalDbm": -52,
+    "wifiSpeedMbps": 866
+  },
+  "totals": {
+    "passed": 4,
+    "failed": 1,
+    "open": 0
+  },
+  "results": [
+    {
+      "name": "Name of the file server",
+      "kind": "DNS",
+      "target": "files.example",
+      "expected": {
+        "reachable": true,
+        "addresses": [
+          "192.0.2.20"
+        ]
+      },
+      "verdict": "PASS",
+      "reasons": [],
+      "measured": {
+        "outcome": "OK",
+        "at": "2026-12-30T10:00:00+02:00",
+        "millis": 14,
+        "addresses": [
+          "192.0.2.20"
+        ]
+      }
+    },
+    {
+      "name": "Customer portal",
+      "kind": "HTTPS",
+      "target": "https://portal.example/health",
+      "expected": {
+        "reachable": true,
+        "status": 200,
+        "maxMillis": 1000,
+        "minCertificateDays": 30
+      },
+      "verdict": "PASS",
+      "reasons": [],
+      "measured": {
+        "outcome": "OK",
+        "at": "2026-12-30T10:00:00+02:00",
+        "millis": 182,
+        "status": 200,
+        "certificate": {
+          "subject": "CN=portal.example",
+          "issuer": "CN=Example CA,O=Example",
+          "validFrom": "2026-12-10T10:00:00+02:00",
+          "validTo": "2027-08-01T11:00:00+03:00",
+          "daysLeft": 214
+        }
+      }
+    },
+    {
+      "name": "Database is closed to the office",
+      "kind": "TCP",
+      "target": "192.0.2.30:5432",
+      "expected": {
+        "reachable": false
+      },
+      "verdict": "PASS",
+      "reasons": [],
+      "measured": {
+        "outcome": "TIMEOUT",
+        "at": "2026-12-30T10:00:00+02:00",
+        "millis": 5000
+      }
+    },
+    {
+      "name": "Printer management",
+      "kind": "HTTPS",
+      "target": "https://printer.example/",
+      "expected": {
+        "reachable": true,
+        "status": 200
+      },
+      "verdict": "FAIL",
+      "reasons": [
+        "CERTIFICATE_INVALID"
+      ],
+      "measured": {
+        "outcome": "TLS_FAILED",
+        "at": "2026-12-30T10:00:00+02:00",
+        "millis": 41,
+        "certificate": {
+          "subject": "CN=printer.example",
+          "issuer": "CN=printer.example",
+          "validFrom": "2024-10-21T11:00:00+03:00",
+          "validTo": "2026-10-21T11:00:00+03:00",
+          "daysLeft": -70
+        },
+        "certificateProblem": "EXPIRED"
+      }
+    },
+    {
+      "name": "Printer",
+      "kind": "TCP",
+      "target": "192.0.2.41:9100",
+      "expected": {
+        "reachable": true
+      },
+      "verdict": "PASS",
+      "reasons": [],
+      "measured": {
+        "outcome": "OK",
+        "at": "2026-12-30T10:00:00+02:00",
+        "millis": 6,
+        "addresses": [
+          "192.0.2.41"
+        ]
+      }
+    }
+  ],
+  "conclusion": "The certificate of the printer must be renewed before acceptance. Otherwise the network works as agreed.",
+  "notice": "Measured by one phone at one moment. Not signed and not proof of when or where the tests were made."
+}
