@@ -109,7 +109,8 @@ class NetworkProber(
 
     private fun tcp(check: Check, at: Long, timeout: Int, running: Running, elapsed: () -> Long): Measurement {
         val address = InetAddress.getByName(check.host)
-        // Only whether the port answers is tested: nothing is sent. nosemgrep: kotlin.lang.security.unencrypted-socket.unencrypted-socket
+        // Only whether the port answers is tested: nothing is sent.
+        // nosemgrep: kotlin.lang.security.unencrypted-socket.unencrypted-socket
         Socket(Proxy.NO_PROXY).use { socket ->
             running.set { socket.close() }
             socket.connect(InetSocketAddress(address, check.port), timeout)
