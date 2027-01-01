@@ -54,6 +54,7 @@ class SmokeTest {
 
     @Test
     fun testsAPortAndWritesAReport() {
+        // A port to test, on the phone itself. nosemgrep: kotlin.lang.security.unencrypted-socket.unencrypted-socket
         ServerSocket(0, 5, local).use { server ->
             click("newSession")
             type("name", "Smoke")
