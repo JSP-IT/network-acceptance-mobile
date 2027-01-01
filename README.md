@@ -18,8 +18,8 @@ the start button.
 | --- | --- | --- |
 | ![A session with five tests and what is expected of each](docs/screenshots/02-session.png) | ![Results: four tests passed and one failed because a certificate has expired](docs/screenshots/05-results.png) | ![The PDF report of the same tests](docs/screenshots/08-report.png) |
 
-> **Status: 0.1.0, before the first release.** There is no APK to download yet. See
-> [Installation](#installation) for building it yourself.
+> **Status: 0.1.0, the first release.** It has been tested with automated tests and on an emulator. Try it on your own
+> phone with the [commissioning demo](docs/commissioning-demo.md) before you rely on it.
 
 ## Test only what you are allowed to test
 
@@ -76,10 +76,10 @@ The same pictures in Finnish are in [docs/screenshots/fi](docs/screenshots/fi).
 
 Android 8.0 or later is needed. The app is not in Google Play.
 
-After the first release: download the APK from [Releases](https://github.com/JSP-IT/network-acceptance-mobile/releases)
+Download the APK from [Releases](https://github.com/JSP-IT/network-acceptance-mobile/releases)
 with the phone, open it, and allow the installation when Android asks. Compare the file with `SHA256SUMS` first.
 
-Until then, build it from the source. JDK 21 and the Android SDK are needed:
+You can also build it from the source. JDK 21 and the Android SDK are needed:
 
 ```bash
 git clone https://github.com/JSP-IT/network-acceptance-mobile.git
